@@ -32,9 +32,9 @@ class ProductModel {
         $product_num       = $data['product_num'];
         $product_name      = $data['product_name'];
         $product_price     = $data['product_price'];
-        $product_brand     = $data['product_brand'];
-        $product_condition = $data['product_condition'];
-        $product_year      = $data['product_year'];
+        $product_brand     = "RichPop Co.";
+        $product_condition = "New";
+        $product_year      = 2026;
         $product_quantity  = $data['product_quantity'];
         $product_flavour = $data['product_flavour'];
         $packaging_type = $data['packaging_type'];
@@ -47,6 +47,8 @@ class ProductModel {
         $stmt->bindValue(':product_condition', $product_condition, PDO::PARAM_STR);
         $stmt->bindValue(':product_year',      $product_year,      PDO::PARAM_INT);
         $stmt->bindValue(':product_quantity',  $product_quantity,  PDO::PARAM_INT);
+        $stmt->bindValue(':product_flavour',   $product_flavour,   PDO::PARAM_STR);
+        $stmt->bindValue(':packaging_type',    $packaging_type,    PDO::PARAM_STR);
         $stmt->bindValue(':product_image',     $product_image,     PDO::PARAM_STR);
     
         $result = $stmt->execute();
