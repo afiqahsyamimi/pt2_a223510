@@ -38,5 +38,15 @@ public function update() {
  
   $this->index();
 }
+
+public function delete($id) {
+  $aproduct = $this->model->readById($id);
+  if (!$aproduct) {
+      exit;
+  }
+ 
+  $this->model->delete($id);
+  $this->index();
+}
 } 
 ?>
