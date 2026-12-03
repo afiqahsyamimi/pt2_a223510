@@ -30,60 +30,70 @@ ob_start();
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="" required>
+                    <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_num']) : ''; ?>" required>
                 </div>
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="" required>
+                    <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_name']) : ''; ?>" required>
                 </div>
                 <div class="col-md-3">
                     <label for="price" class="form-label">Price <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="" required min="0" step="0.01">
+                    <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_price']) : ''; ?>" required min="0" step="0.01">
                 </div>
                 <div class="col-md-3">
                     <label for="product_flavour" class="form-label">Flavour <span class="text-danger" aria-hidden="true">*</span></label>
+                    <?php
+                    $selectedFlavour = $aproduct['fld_product_flavour'] ?? '';
+                    ?>
                     <select name="product_flavour" id="product_flavour" class="form-select" required>
                         <option value="">Select Flavour</option>
-                        <option value="Caramel">Caramel</option>
-                        <option value="Butter">Classic Butter</option>
-                        <option value="Cheese">Cheese</option>
-                        <option value="Spicy">Spicy</option>
-                        <option value="Chocolate">Chocolate</option>
-                        <option value="Strawberry">Strawberry</option>
-                        <option value="Matcha">Matcha</option>
+                        <option value="Caramel" <?php echo $selectedFlavour === 'Caramel' ? 'selected' : ''; ?>>Caramel</option>
+                        <option value="Butter" <?php echo $selectedFlavour === 'Butter' ? 'selected' : ''; ?>>Classic Butter</option>
+                        <option value="Cheese" <?php echo $selectedFlavour === 'Cheese' ? 'selected' : ''; ?>>Cheese</option>
+                        <option value="Spicy" <?php echo $selectedFlavour === 'Spicy' ? 'selected' : ''; ?>>Spicy</option>
+                        <option value="Chocolate" <?php echo $selectedFlavour === 'Chocolate' ? 'selected' : ''; ?>>Chocolate</option>
+                        <option value="Strawberry" <?php echo $selectedFlavour === 'Strawberry' ? 'selected' : ''; ?>>Strawberry</option>
+                        <option value="Matcha" <?php echo $selectedFlavour === 'Matcha' ? 'selected' : ''; ?>>Matcha</option>
                     </select>
                 </div>
 
                 <div class="col-md-3">
                     <label for="packaging_type" class="form-label">Packaging Type <span class="text-danger" aria-hidden="true">*</span></label>
+                    <?php
+                    $selectedPackaging = $aproduct['fld_packaging_type'] ?? '';
+                    ?>
                     <select name="packaging_type" id="packaging_type" class="form-select" required>
                         <option value="">Select Packaging Type</option>
-                        <option value="Pouch">Pouch</option>
-                        <option value="Jar">Jar</option>
-                        <option value="Tin">Tin</option>
-                        <option value="Party Pack">Party Pack</option>
-                        <option value="Assorted Set">Assorted Set</option>
-                        <option value="Gift Set">Gift Set</option>
-                        <option value="DIY Set">DIY Kit</option>
-                        <option value="DIY Gift Set">DIY Gift Set</option>
+                        <option value="Pouch" <?php echo $selectedPackaging === 'Pouch' ? 'selected' : ''; ?>>Pouch</option>
+                        <option value="Jar" <?php echo $selectedPackaging === 'Jar' ? 'selected' : ''; ?>>Jar</option>
+                        <option value="Tin" <?php echo $selectedPackaging === 'Tin' ? 'selected' : ''; ?>>Tin</option>
+                        <option value="Party Pack" <?php echo $selectedPackaging === 'Party Pack' ? 'selected' : ''; ?>>Party Pack</option>
+                        <option value="Assorted Set" <?php echo $selectedPackaging === 'Assorted Set' ? 'selected' : ''; ?>>Assorted Set</option>
+                        <option value="Gift Set" <?php echo $selectedPackaging === 'Gift Set' ? 'selected' : ''; ?>>Gift Set</option>
+                        <option value="DIY Set" <?php echo $selectedPackaging === 'DIY Set' ? 'selected' : ''; ?>>DIY Kit</option>
+                        <option value="DIY Gift Set" <?php echo $selectedPackaging === 'DIY Gift Set' ? 'selected' : ''; ?>>DIY Gift Set</option>
                     </select>
                 </div>
 
             <div class="col-md-3">
                 <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
-                <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="" required min="0">
+                <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_quantity']) : ''; ?>" required min="0">
             </div>
             <div class="col-md-3">
                 <label for="product_image" class="form-label">Image</label>
-                <input name="product_image" id="product_image" type="text" class="form-control" placeholder="Enter image filename" value="">
+                <input name="product_image" id="product_image" type="text" class="form-control" placeholder="Enter image filename" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_image']) : ''; ?>">
             </div>
             </div>
 
             <hr class="mt-4 mb-3">
 
+            <?php if (isset($aproduct)): ?>
+            <input type="hidden" name="original_product_num" value="<?php echo htmlspecialchars($aproduct['fld_product_num']); ?>">
+            <?php endif; ?>
+
             <div>
-                <button type="submit" name="create" class="btn btn-primary">
-                    <i class="bi bi-save me-1"></i>Create
+                <button type="submit" name="<?= isset($aproduct) ? 'update' : 'create' ?>" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i><?= isset($aproduct) ? 'Update' : 'Create' ?>
                 </button>
                 <button type="reset" class="btn btn-secondary">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Clear
@@ -131,7 +141,7 @@ ob_start();
                         <td>$<?php echo number_format((float)$product['fld_product_price'], 2); ?></td>
                         <td><?php echo htmlspecialchars($product['fld_product_brand']); ?></td>
                         <td>
-                            <a href="#" class="btn btn-sm btn-warning">
+                            <a href="<?= BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>" class="btn btn-sm btn-warning">
                                 <i class="bi bi-pencil"></i>
                             </a>
                             <button type="button" class="btn btn-sm btn-info text-white">
