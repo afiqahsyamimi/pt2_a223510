@@ -31,5 +31,12 @@ public function edit($id) {
         "products" => $this->model->readAll()
     ]);
 }
+
+public function update() {
+  $data = $_POST;
+  $this->model->update($data);
+ 
+  $this->index();
+}
 } 
 ?>

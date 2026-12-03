@@ -87,9 +87,9 @@ class ProductModel {
         $new_product_num  = $data['product_num'];
         $product_name      = $data['product_name'];
         $product_price     = $data['product_price'];
-        $product_brand     = $data['product_brand'];
-        $product_condition = $data['product_condition'];
-        $product_year      = $data['product_year'];
+        $product_brand     = "RichPop Co.";
+        $product_condition = "New";
+        $product_year      = 2026;
         $product_quantity  = $data['product_quantity'];
         $product_flavour   = $data['product_flavour'];
         $packaging_type    = $data['packaging_type'];
