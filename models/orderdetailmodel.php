@@ -10,8 +10,8 @@ class OrderDetailModel {
  
     public function readByOrder($orderNum) {
         $sql = "SELECT d.*, p.fld_product_name, p.fld_product_price
-                FROM tbl_orders_details_a123456 d
-                LEFT JOIN tbl_products_a123456 p ON p.fld_product_num = d.fld_product_num
+                FROM tbl_orders_details_a223510 d
+                LEFT JOIN tbl_products_a223510 p ON p.fld_product_num = d.fld_product_num
                 WHERE d.fld_order_num = :order_num
                 ORDER BY d.fld_order_detail_num ASC";
         $stmt = $this->db->prepare($sql);
@@ -21,7 +21,7 @@ class OrderDetailModel {
     }
  
     public function readById($id) {
-        $sql = "SELECT * FROM tbl_orders_details_a123456 WHERE fld_order_detail_num = :detail_num";
+        $sql = "SELECT * FROM tbl_orders_details_a223510 WHERE fld_order_detail_num = :detail_num";
         $stmt = $this->db->prepare($sql);
         $stmt->bindValue(':detail_num', $id, PDO::PARAM_INT);
         $stmt->execute();
@@ -29,7 +29,7 @@ class OrderDetailModel {
     }
  
     public function create($data) {
-        $sql = "INSERT INTO tbl_orders_details_a123456
+        $sql = "INSERT INTO tbl_orders_details_a223510
                 (fld_order_num, fld_product_num, fld_order_detail_quantity)
                 VALUES (:order_num, :product_num, :quantity)";
         $stmt = $this->db->prepare($sql);
@@ -40,7 +40,7 @@ class OrderDetailModel {
     }
  
     public function update($data) {
-        $sql = "UPDATE tbl_orders_details_a123456
+        $sql = "UPDATE tbl_orders_details_a223510
                 SET fld_product_num = :product_num,
                     fld_order_detail_quantity = :quantity
                 WHERE fld_order_detail_num = :detail_num";
@@ -52,7 +52,7 @@ class OrderDetailModel {
     }
  
     public function delete($id) {
-        $sql = "DELETE FROM tbl_orders_details_a123456 WHERE fld_order_detail_num = :detail_num";
+        $sql = "DELETE FROM tbl_orders_details_a223510 WHERE fld_order_detail_num = :detail_num";
         $stmt = $this->db->prepare($sql);
         $stmt->bindValue(':detail_num', $id, PDO::PARAM_INT);
         return $stmt->execute();
