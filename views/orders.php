@@ -219,8 +219,8 @@ ob_start();
                                         <i class="bi bi-list"></i>
                                     </a>
 
-                                    <a href="invoice.php"
-                                       class="btn btn-sm btn-success">
+                                    <a href="<?= BASE_URL ?>ordercontroller/invoice/<?= $order['fld_order_num'] ?>"
+                                    class="btn btn-sm btn-success">
                                         <i class="bi bi-receipt"></i>
                                     </a>
 
