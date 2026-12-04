@@ -11,14 +11,19 @@ ob_start();
 
 <div class="card shadow-sm mb-4">
     <div class="card-body">
+
         <div class="row g-0 align-items-center mb-3">
             <div class="col">
                 <h5 class="mb-0">
                     <i class="bi bi-person-badge text-primary me-2"></i>
-                    Staff Form
+                    <?= isset($astaff) ? 'Edit Staff' : 'Staff Form' ?>
                 </h5>
-                <small class="text-muted">Fill in the details of a staff member</small>
+
+                <small class="text-muted">
+                    Fill in the details of a staff member
+                </small>
             </div>
+
             <div class="col-auto">
                 <span class="badge bg-primary">* Required fields</span>
             </div>
@@ -26,90 +31,199 @@ ob_start();
 
         <hr>
 
-        <form action="" method="post" class="needs-validation" novalidate>
+        <form action="<?= BASE_URL ?>staffcontroller/<?= isset($astaff) ? 'update' : 'save' ?>"
+              method="post"
+              class="needs-validation"
+              novalidate>
+
             <div class="row g-3">
+
                 <div class="col-md-3">
-                    <label for="sid" class="form-label">Staff ID <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="staff_num" id="staff_num" type="text" class="form-control" placeholder="Enter Staff ID" value="" required>
+                    <label for="staff_num" class="form-label">
+                        Staff ID
+                        <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+
+                    <input name="staff_num"
+                           id="staff_num"
+                           type="text"
+                           class="form-control"
+                           placeholder="Enter Staff ID"
+                           value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_num']) : '' ?>"
+                           required>
                 </div>
+
                 <div class="col-md-3">
-                    <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="staff_name" id="staff_name" type="text" class="form-control" placeholder="Enter Staff Name" value="" required>
+                    <label for="staff_name" class="form-label">
+                        Name
+                        <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+
+                    <input name="staff_name"
+                           id="staff_name"
+                           type="text"
+                           class="form-control"
+                           placeholder="Enter Staff Name"
+                           value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_name']) : '' ?>"
+                           required>
                 </div>
+
                 <div class="col-md-3">
-                    <label for="phone number" class="form-label">Phone Number <span class="text-danger" aria-hidden="true">*</span></label>
-                    <input name="staff_phone" id="staff_phone" type="text" class="form-control" placeholder="Enter Phone Number" required>
+                    <label for="staff_phone" class="form-label">
+                        Phone Number
+                        <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+
+                    <input name="staff_phone"
+                           id="staff_phone"
+                           type="text"
+                           class="form-control"
+                           placeholder="Enter Phone Number"
+                           value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_phone']) : '' ?>"
+                           required>
                 </div>
-            <div class="col-md-3">
-                <label for="email address" class="form-label">Email Address<span class="text-danger" aria-hidden="true">*</span></label>
-                <input name="staff_email" id="register_date" type="email" class="form-control" placeholder="Enter Email Address" required>
-            </div>
+
+                <div class="col-md-3">
+                    <label for="staff_email" class="form-label">
+                        Email Address
+                        <span class="text-danger" aria-hidden="true">*</span>
+                    </label>
+
+                    <input name="staff_email"
+                           id="staff_email"
+                           type="email"
+                           class="form-control"
+                           placeholder="Enter Email Address"
+                           value="<?= isset($astaff) ? htmlspecialchars($astaff['fld_staff_email']) : '' ?>"
+                           required>
+                </div>
+
             </div>
 
             <hr class="mt-4 mb-3">
 
+            <?php if (isset($astaff)): ?>
+                <input type="hidden"
+                       name="original_staff_num"
+                       value="<?= htmlspecialchars($astaff['fld_staff_num']) ?>">
+            <?php endif; ?>
+
             <div>
-                <button type="submit" name="create" class="btn btn-primary">
-                    <i class="bi bi-save me-1"></i>Create
+                <button type="submit"
+                        name="<?= isset($astaff) ? 'update' : 'create' ?>"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-save me-1"></i>
+                    <?= isset($astaff) ? 'Update' : 'Create' ?>
+
                 </button>
+
                 <button type="reset" class="btn btn-secondary">
-                    <i class="bi bi-arrow-counterclockwise me-1"></i>Clear
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>
+                    Clear
                 </button>
             </div>
+
         </form>
-</div>
+
+    </div>
 </div>
 
 <div class="card shadow-sm">
     <div class="card-body">
 
-    <div class="row align-items-center mb-3">
-        <div class="col">
-            <h5 class="mb-0">
-                <i class="bi bi-table text-primary me-2"></i>
-                Staff List
-            </h5>
-            <small class="text-muted">View and manage all staff members</small>
-        </div>
-        <div class="col-auto">
-            <span class="badge bg-success">Total: 1 items</span>
-        </div>
-    </div>
+        <div class="row align-items-center mb-3">
+            <div class="col">
+                <h5 class="mb-0">
+                    <i class="bi bi-table text-primary me-2"></i>
+                    Staff List
+                </h5>
 
-    <hr>
+                <small class="text-muted">
+                    View and manage all staff members
+                </small>
+            </div>
 
-    <div class="table-responsive">
-        <table class="table table-striped table-hover">
-            <thead class="table-dark">
-                <tr>
-                    <th>Staff ID</th>
-                    <th>Name</th>
-                    <th>Phone</th>
-                    <th>Email</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>S001</td>
-                    <td>Jane Smith</td>
-                    <td>019-8765432</td>
-                    <td>janesmith@example.com</td>
-                    <td>
-                        <a href="#" class="btn btn-sm btn-warning">
-                            <i class="bi bi-pencil"></i>
-                        </a>
-                        <a href="#" class="btn btn-sm btn-danger">
-                            <i class="bi bi-trash"></i>
-                        </a>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="6" class="text-center">No staff members found</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+            <div class="col-auto">
+                <span class="badge bg-success">
+                    Total: <?= count($staffs ?? []) ?> items
+                </span>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Staff ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <?php if (!empty($staffs)): ?>
+
+                        <?php foreach ($staffs as $staff): ?>
+
+                            <tr>
+                                <td>
+                                    <?= htmlspecialchars($staff['fld_staff_num']) ?>
+                                </td>
+
+                                <td>
+                                    <?= htmlspecialchars($staff['fld_staff_name']) ?>
+                                </td>
+
+                                <td>
+                                    <?= htmlspecialchars($staff['fld_staff_phone']) ?>
+                                </td>
+
+                                <td>
+                                    <?= htmlspecialchars($staff['fld_staff_email']) ?>
+                                </td>
+
+                                <td>
+                                    <a href="<?= BASE_URL ?>staffcontroller/edit/<?= $staff['fld_staff_num'] ?>"
+                                       class="btn btn-sm btn-warning">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+
+                                    <a href="<?= BASE_URL ?>staffcontroller/delete/<?= $staff['fld_staff_num'] ?>"
+                                       class="btn btn-sm btn-danger"
+                                       onclick="return confirm('Are you sure to delete?');">
+
+                                        <i class="bi bi-trash"></i>
+
+                                    </a>
+                                </td>
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    <?php else: ?>
+
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No staff members found
+                            </td>
+                        </tr>
+
+                    <?php endif; ?>
+
+                </tbody>
+
+            </table>
+        </div>
+
     </div>
 </div>
 
@@ -117,4 +231,3 @@ ob_start();
 $content = ob_get_clean();
 require_once 'layout.php';
 ?>
-

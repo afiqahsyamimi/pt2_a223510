@@ -8,10 +8,10 @@
                 <hr>
                 <ul class="mynav nav nav-pills flex-column">
                     <li class="nav-item mb-3 mt-2">
-                        <a href="home.php" class="text-decoration-none text-white">
+                        <a href="<?= BASE_URL ?>" class="text-decoration-none text-white">
                             <i class="bi bi-house-fill me-2"></i>
-                            Home
-                        </a>
+                                Home
+                            </a>
                     </li>
                     <li class="nav-item mb-3">
                         <a href="" class="text-decoration-none text-white">
@@ -20,25 +20,25 @@
                         </a>
                     </li>
                     <li class="nav-item mb-3">
-                        <a href="products.php" class="text-decoration-none text-white">
+                        <a href="<?= BASE_URL ?>productcontroller" class="text-decoration-none text-white">
                             <i class="bi bi-box-fill me-2"></i>
                             Products
                         </a>
                     </li>
                     <li class="nav-item mb-3">
-                        <a href="customers.php" class="text-decoration-none text-white">
+                        <a href="<?= BASE_URL ?>customercontroller" class="text-decoration-none text-white">
                             <i class="bi bi-person-vcard-fill me-2"></i>
                             Customers
                         </a>
                     </li>
                     <li class="nav-item mb-3">
-                        <a href="staffs.php" class="text-decoration-none text-white">
+                        <a href="<?= BASE_URL ?>staffcontroller" class="text-decoration-none text-white">
                             <i class="bi bi-person-badge-fill me-2"></i>
                             Staffs
                         </a>
                     </li>
                     <li class="nav-item mb-3">
-                        <a href="orders.php" class="text-decoration-none text-white">
+                        <a href="<?= BASE_URL ?>ordercontroller" class="text-decoration-none text-white">
                             <i class="bi bi-send-fill me-2"></i>
                             Orders
                         </a>
@@ -54,7 +54,7 @@
                         
                         <div class="d-inline-block align-middle ms-2 text-start">
                             <h6 class="mb-0 text-nowrap">User</h6>
-                            <small class="text-white-50 text-nowrap d-block">user@email.com</small>
+                            <small class="text-white-50 text-nowrap d-block">afiqah@email.com</small>
                         </div>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
